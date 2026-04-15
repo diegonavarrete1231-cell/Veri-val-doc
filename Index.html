@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validación de documento</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f4f4;
+}
+
+.contenedor{
+  max-width:420px;
+  margin:20px auto;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+  overflow:hidden;
+}
+
+/* ENCABEZADO */
+.encabezado img{
+  width:100%;
+  display:block;
+}
+
+/* CONTENIDO */
+.contenido{
+  padding:20px;
+}
+
+.titulo{
+  font-size:20px;
+  color:#2e5d34;
+  font-weight:bold;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+/* CAMPOS */
+.label{
+  font-size:13px;
+  color:#666;
+  margin-top:10px;
+}
+
+.campo{
+  border:2px solid #cdddcf;
+  border-radius:10px;
+  padding:12px;
+  margin-top:5px;
+  font-size:16px;
+  background:#fff;
+}
+
+/* VALIDACIÓN */
+.validacion{
+  text-align:center;
+  margin:25px 0;
+}
+
+.check{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:6px solid #2fb34a;
+  margin:0 auto;
+  position:relative;
+}
+
+.check::after{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:36px;
+  border-right:6px solid #2fb34a;
+  border-bottom:6px solid #2fb34a;
+  transform:rotate(45deg);
+  left:22px;
+  top:12px;
+}
+
+.valido{
+  margin-top:10px;
+  font-size:18px;
+  color:#2fb34a;
+  font-weight:bold;
+}
+
+/* PIE */
+.pie img{
+  width:100%;
+  display:block;
+}
+
+.url{
+  text-align:center;
+  font-size:14px;
+  color:#555;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <!-- ENCABEZADO CORRECTO -->
+  <div class="encabezado">
+    <img src="https://i.imgur.com/AgjtN9I.jpeg">
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="contenido">
+
+    <div class="titulo">Documento validado correctamente</div>
+
+    <div class="label">Nombre completo:</div>
+    <div class="campo" id="nombre">—</div>
+
+    <div class="label">CURP:</div>
+    <div class="campo" id="curp">—</div>
+
+    <div class="label">Documento:</div>
+    <div class="campo">Diplomado 120 horas</div>
+
+    <div class="label">Fecha:</div>
+    <div class="campo" id="fecha">—</div>
+
+    <div class="validacion">
+      <div class="check"></div>
+      <div class="valido">Documento validado correctamente</div>
+    </div>
+
+  </div>
+
+  <!-- PIE CORRECTO -->
+  <div class="pie">
+    <img src="https://i.imgur.com/FvDAL1E.jpeg">
+  </div>
+
+  <div class="url">slp.gob.mx</div>
+
+</div>
+
+<script>
+
+// ===== PARAMETROS DEL QR =====
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("nombre").textContent =
+  (params.get("nombre") || "—").replace(/\+/g," ");
+
+document.getElementById("curp").textContent =
+  params.get("curp") || "—";
+
+document.getElementById("fecha").textContent =
+  params.get("fecha") || "2023";
+
+</script>
+
+</body>
+</html>
